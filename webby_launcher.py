@@ -27,7 +27,6 @@ CONFIG_PATH = Path.home() / ".webbyvisuals_launcher.json"
 
 
 def offline_uuid(name: str) -> str:
-    """UUID как у официального сервера в offline-режиме (Java nameUUIDFromBytes)."""
     b = bytearray(hashlib.md5(("OfflinePlayer:" + name).encode("utf-8")).digest())
     b[6] = (b[6] & 0x0F) | 0x30
     b[8] = (b[8] & 0x3F) | 0x80
@@ -78,7 +77,6 @@ class GradientBar(ctk.CTkCanvas):
 
 
 class StoreTab(ctk.CTkFrame):
-    """Вкладка магазина: поиск + установка в один клик."""
     def __init__(self, master, app, kind):
         super().__init__(master, fg_color="transparent")
         self.app, self.kind = app, kind
@@ -164,7 +162,6 @@ class App(ctk.CTk):
             except Exception:
                 pass
 
-        # ── Хедер ──
         head = ctk.CTkFrame(self, fg_color=PANEL, corner_radius=0)
         head.pack(fill="x")
         logo = ctk.CTkFrame(head, fg_color="transparent")
@@ -187,7 +184,6 @@ class App(ctk.CTk):
         t_packs = tabs.add("🎨 Ресурспаки")
         t_set = tabs.add("⚙ Настройки")
 
-        # ── Вкладка «Игра» ──
         form = ctk.CTkFrame(t_game, fg_color="transparent")
         form.pack(fill="x", padx=16, pady=12)
         ctk.CTkLabel(form, text="Ник", text_color=MUTED).grid(row=0, column=0, sticky="w")
@@ -234,9 +230,8 @@ class App(ctk.CTk):
         self.logbox.pack(fill="both", expand=True, padx=16, pady=10)
 
         # ── Магазины ──
-             StoreTab(t_mods, self, "mod").pack(fill="both", expand=True)
+        StoreTab(t_mods, self, "mod").pack(fill="both", expand=True)
         StoreTab(t_packs, self, "resourcepack").pack(fill="both", expand=True)
-      # см. примечание ниже — StoreTab пакуется сам
 
         # ── Настройки ──
         ctk.CTkLabel(t_set, text="Папка игры", text_color=MUTED).pack(anchor="w", padx=16, pady=(16, 2))
@@ -256,7 +251,6 @@ class App(ctk.CTk):
         self.protocol("WM_DELETE_WINDOW", self.on_close)
         self.log("Привет! Это Webby Launcher 🚀 Выбери версию и жми ИГРАТЬ.")
 
-    # ── Утилиты UI ──
     def ui(self, fn):
         self.after(0, fn)
 
@@ -280,7 +274,6 @@ class App(ctk.CTk):
                 "setMax": lambda m: setattr(self, "_max", m)}
     _max = 1
 
-    # ── Действия ──
     def browse(self):
         d = filedialog.askdirectory(initialdir=str(self.gamedir))
         if d:
@@ -351,7 +344,6 @@ class App(ctk.CTk):
                 fabric_id = next(i for i in installed
                                  if i.startswith("fabric-loader-") and i.endswith("-" + mc))
 
-            # Java: берём компонент из json версии и качаем runtime Mojang
             comp = "java-runtime-gamma"
             for vid in (fabric_id, mc):
                 p = Path(gd) / "versions" / vid / f"{vid}.json"
