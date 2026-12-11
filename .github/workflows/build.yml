@@ -1,0 +1,16 @@
+name: Build WebbyLauncher
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt pyinstaller
+      - run: pyinstaller --noconsole --onefile --name WebbyLauncher --collect-all customtkinter webby_launcher.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WebbyLauncher-exe
+          path: dist/WebbyLauncher.exe
